@@ -415,6 +415,94 @@ select:disabled {
   animation: fadeIn var(--transition-base);
 }
 
+/* Landing page: shine sweep on primary CTA buttons */
+.landing-shine {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.landing-shine::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  left: -75%;
+  width: 50%;
+  background: linear-gradient(115deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.landing-shine:hover::after {
+  left: 125%;
+}
+
+/* Landing page: dark surface shared by the hero, features and closing sections */
+.landing-hero {
+  background:
+    radial-gradient(900px 520px at 12% 0%, rgba(58, 122, 74, 0.38), transparent 65%),
+    radial-gradient(800px 560px at 95% 85%, rgba(28, 84, 84, 0.4), transparent 65%),
+    #07100b;
+}
+
+/* Landing page: card surface lights up around the pointer */
+.landing-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(167, 239, 184, 0.16), transparent 70%);
+  transition: opacity var(--transition-base);
+}
+
+.landing-spotlight:hover::before {
+  opacity: 1;
+}
+
+.landing-rail {
+  scrollbar-width: none;
+}
+
+.landing-rail::-webkit-scrollbar {
+  display: none;
+}
+
+/* Landing page: video seek bar */
+.landing-scrubber {
+  appearance: none;
+  height: 44px;
+  background: linear-gradient(to right, #a7efb8 var(--played), rgba(255, 255, 255, 0.22) var(--played)) center / 100% 6px no-repeat;
+  cursor: pointer;
+}
+
+.landing-scrubber::-webkit-slider-thumb {
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.landing-scrubber::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+}
+
+.landing-scrubber:focus-visible {
+  outline: 2px solid #a7efb8;
+  outline-offset: 2px;
+  border-radius: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .landing-shine::after {
+    display: none;
+  }
+}
+
 /* Responsive utilities */
 @media (max-width: 768px) {
   .hide-mobile {

@@ -3,10 +3,16 @@
 import Link from "next/link";
 import { Outfit, Manrope } from "next/font/google";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from "framer-motion";
+import {
+  AnimatePresence,
+  motion,
+  MotionConfig,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+} from "framer-motion";
 import {
   ArrowRight,
-  Bell,
   BookOpen,
   Building2,
   CalendarDays,
@@ -17,7 +23,6 @@ import {
   Globe,
   GraduationCap,
   Headphones,
-  HelpCircle,
   LineChart,
   Lock,
   Mail,
@@ -26,6 +31,7 @@ import {
   Minus,
   PenLine,
   Phone,
+  Play,
   Plus,
   School,
   Shield,
@@ -36,6 +42,9 @@ import {
   X,
   Zap,
 } from "lucide-react";
+import FeatureBento from "@/components/landing/FeatureBento";
+import HeroVideo, { playHeroChapter } from "@/components/landing/HeroVideo";
+import TenantDiagram from "@/components/landing/TenantDiagram";
 
 const outfit = Outfit({
   subsets: ["latin"],
@@ -329,20 +338,20 @@ function SectionHeading({ eyebrow, title, description, light = false }) {
     <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
       <p
         className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-          light ? "text-primary-300" : "text-primary-700"
+          light ? "text-[#a7efb8]" : "text-primary-800"
         }`}
       >
         {eyebrow}
       </p>
       <h2
-        className={`mt-3 font-[family-name:var(--font-landing-display)] text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15] ${
+        className={`mt-3 text-balance font-[family-name:var(--font-landing-display)] text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15] ${
           light ? "text-white" : "text-zinc-900"
         }`}
       >
         {title}
       </h2>
       {description ? (
-        <p className={`mt-4 text-base leading-relaxed sm:text-lg ${light ? "text-zinc-400" : "text-zinc-600"}`}>
+        <p className={`mt-4 text-balance text-base leading-relaxed sm:text-lg ${light ? "text-white/70" : "text-zinc-600"}`}>
           {description}
         </p>
       ) : null}
@@ -445,7 +454,7 @@ function HowItWorksInteractive() {
                 onClick={() => go(i)}
                 className={`flex min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:flex-initial sm:px-4 ${
                   isActive
-                    ? "border-primary-300 bg-white text-primary-900 shadow-md shadow-primary-900/5 ring-2 ring-primary-500/20"
+                    ? "border-primary-300 bg-white text-primary-900 shadow-md shadow-primary-900/5 ring-2 ring-primary-200"
                     : "border-zinc-200/90 bg-white/60 text-zinc-600 hover:border-zinc-300 hover:bg-white hover:text-zinc-900"
                 }`}
               >
@@ -487,7 +496,7 @@ function HowItWorksInteractive() {
                       isActive
                         ? "bg-primary-600 text-white shadow-primary-600/25 ring-4 ring-primary-100"
                         : isPast
-                          ? "bg-primary-100 text-primary-800 ring-2 ring-primary-200/80 hover:bg-primary-200/80"
+                          ? "bg-primary-100 text-primary-800 ring-2 ring-primary-200 hover:bg-primary-200/80"
                           : "bg-zinc-100 text-zinc-500 ring-2 ring-transparent hover:bg-zinc-200"
                     }`}
                   >
@@ -517,7 +526,7 @@ function HowItWorksInteractive() {
                   onClick={() => go(i)}
                   className={`group mb-2 min-w-0 flex-1 rounded-2xl border px-5 py-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
                     isActive
-                      ? "border-primary-200 bg-white shadow-lg shadow-zinc-200/50 ring-1 ring-primary-500/10"
+                      ? "border-primary-200 bg-white shadow-lg shadow-zinc-200/50 ring-1 ring-primary-200"
                       : "border-transparent bg-transparent hover:border-zinc-200/80 hover:bg-white/80"
                   }`}
                 >
@@ -546,7 +555,7 @@ function HowItWorksInteractive() {
             aria-labelledby={activeTabLabelId}
             tabIndex={0}
             onKeyDown={onPanelKeyDown}
-            className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-xl shadow-zinc-200/40 outline-none ring-zinc-900/5 focus-visible:ring-2 focus-visible:ring-primary-500/30 sm:p-8 lg:min-h-[420px] lg:p-10"
+            className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-xl shadow-zinc-200/40 outline-none ring-zinc-900/5 focus-visible:ring-2 focus-visible:ring-primary-500 sm:p-8 lg:min-h-[420px] lg:p-10"
           >
             <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary-100/60 blur-3xl" />
             <div className="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-emerald-100/40 blur-3xl" />
@@ -583,7 +592,7 @@ function HowItWorksInteractive() {
                   ))}
                 </ul>
                 <div className="mt-10 flex flex-col gap-3 border-t border-zinc-100 pt-8 sm:flex-row sm:items-center sm:justify-between">
-                  <div className="flex flex-wrap gap-2">
+                  <div className="flex shrink-0 gap-2">
                     <button
                       type="button"
                       onClick={() => go(active - 1)}
@@ -636,14 +645,21 @@ function AudienceTabs() {
               role="tab"
               aria-selected={isActive}
               onClick={() => setActive(i)}
-              className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition ${
-                isActive
-                  ? "border-primary-500 bg-primary-600 text-white shadow-md shadow-primary-600/20"
-                  : "border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900"
+              className={`relative inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold transition-colors ${
+                isActive ? "text-white" : "text-zinc-600 hover:text-zinc-900"
               }`}
             >
-              <role.icon className="h-4 w-4" aria-hidden />
-              {role.label}
+              {isActive && (
+                <motion.span
+                  layoutId="audience-pill"
+                  transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                  className="absolute inset-0 rounded-full bg-primary-900"
+                />
+              )}
+              <span className="relative inline-flex items-center gap-2">
+                <role.icon className="h-4 w-4" aria-hidden />
+                {role.label}
+              </span>
             </button>
           );
         })}
@@ -652,7 +668,7 @@ function AudienceTabs() {
       <AnimatePresence mode="wait">
         <motion.div
           key={current.id}
-          initial={reduceMotion ? false : { opacity: 0, y: 10 }}
+          initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
@@ -676,6 +692,14 @@ function AudienceTabs() {
                   </li>
                 ))}
               </ul>
+              <button
+                type="button"
+                onClick={() => playHeroChapter(current.id)}
+                className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary-50 px-5 text-sm font-semibold text-primary-900 transition hover:bg-primary-100"
+              >
+                <Play className="h-4 w-4" fill="currentColor" aria-hidden />
+                Watch the {current.id} chapter
+              </button>
             </div>
           </div>
         </motion.div>
@@ -787,113 +811,6 @@ function FaqAccordion() {
   );
 }
 
-function HeroPreview() {
-  const reduceMotion = useReducedMotion();
-
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 28 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.7, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
-      className="relative mx-auto mt-14 w-full max-w-5xl px-4 sm:mt-16 sm:px-6 lg:mt-20 lg:px-8"
-    >
-      <div className="pointer-events-none absolute -inset-x-10 -top-8 h-40 bg-gradient-to-b from-primary-200/40 to-transparent blur-2xl" />
-      <div className="relative overflow-hidden rounded-[1.5rem] border border-white/60 bg-white/90 shadow-2xl shadow-primary-900/10 ring-1 ring-zinc-900/5 backdrop-blur sm:rounded-[1.75rem]">
-        <div className="flex items-center justify-between border-b border-zinc-100 bg-zinc-50/90 px-5 py-3.5">
-          <div className="flex gap-1.5">
-            <span className="h-2.5 w-2.5 rounded-full bg-red-400/90" />
-            <span className="h-2.5 w-2.5 rounded-full bg-amber-400/90" />
-            <span className="h-2.5 w-2.5 rounded-full bg-emerald-400/90" />
-          </div>
-          <p className="truncate text-xs font-medium text-zinc-500">
-            <span className="font-mono text-zinc-400">riverside</span>
-            <span className="text-zinc-300"> · </span>
-            institute dashboard
-          </p>
-          <Bell className="h-4 w-4 text-zinc-400" aria-hidden />
-        </div>
-        <div className="grid gap-5 p-5 sm:grid-cols-[1.1fr_0.9fr] sm:gap-6 sm:p-7">
-          <div className="space-y-5">
-            <div>
-              <p className="text-sm font-medium text-zinc-500">Good morning</p>
-              <p className="mt-1 font-[family-name:var(--font-landing-display)] text-xl font-semibold text-zinc-900 sm:text-2xl">
-                Riverside International School
-              </p>
-            </div>
-            <div className="grid grid-cols-2 gap-3">
-              <motion.div
-                animate={reduceMotion ? undefined : { y: [0, -4, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: "easeInOut" }}
-                className="rounded-2xl border border-zinc-100 bg-zinc-50/80 p-4"
-              >
-                <p className="text-xs font-medium text-zinc-500">Present today</p>
-                <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-900">94%</p>
-                <p className="mt-1 text-xs text-emerald-600">+2% vs last week</p>
-              </motion.div>
-              <motion.div
-                animate={reduceMotion ? undefined : { y: [0, -3, 0] }}
-                transition={{ duration: 5, delay: 0.4, repeat: Infinity, ease: "easeInOut" }}
-                className="rounded-2xl border border-zinc-100 bg-zinc-50/80 p-4"
-              >
-                <p className="text-xs font-medium text-zinc-500">Fees cleared</p>
-                <p className="mt-2 text-2xl font-bold tracking-tight text-zinc-900">128</p>
-                <p className="mt-1 text-xs text-zinc-500">This month</p>
-              </motion.div>
-            </div>
-            <div className="rounded-2xl border border-dashed border-zinc-200 bg-gradient-to-br from-white to-primary-50/40 p-4">
-              <div className="flex items-center gap-3">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-100 text-primary-700">
-                  <Mail className="h-5 w-5" aria-hidden />
-                </div>
-                <div>
-                  <p className="text-sm font-semibold text-zinc-900">Fee reminder sent</p>
-                  <p className="text-xs text-zinc-500">Grade 10 families · Scheduled send</p>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col justify-between rounded-2xl border border-zinc-100 bg-gradient-to-br from-primary-50/80 via-white to-emerald-50/50 p-5">
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-primary-700">
-                Today’s focus
-              </p>
-              <ul className="mt-4 space-y-3 text-sm text-zinc-700">
-                {[
-                  "3 classes need attendance confirmation",
-                  "Fee plan renewals for Grade 8",
-                  "Exam window opens Monday",
-                ].map((line) => (
-                  <li key={line} className="flex gap-2">
-                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-primary-500" />
-                    {line}
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-6">
-              <div className="mb-2 flex justify-between text-xs text-zinc-500">
-                <span>Term readiness</span>
-                <span className="font-semibold text-primary-700">82%</span>
-              </div>
-              <div className="h-2 overflow-hidden rounded-full bg-white/80 ring-1 ring-zinc-100">
-                <motion.div
-                  className="h-full rounded-full bg-gradient-to-r from-primary-500 to-primary-700"
-                  initial={{ width: 0 }}
-                  animate={{ width: "82%" }}
-                  transition={{ duration: 1.2, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-        <p className="border-t border-zinc-100 px-5 py-3 text-center text-xs text-zinc-400">
-          Illustrative preview — each institute’s data and branding stay separate
-        </p>
-      </div>
-    </motion.div>
-  );
-}
-
 export default function Home() {
   const [mobileNavOpen, setMobileNavOpen] = useState(false);
   const [activeSection, setActiveSection] = useState("");
@@ -937,17 +854,18 @@ export default function Home() {
     const active = id && activeSection === id;
     return `rounded-full px-3 py-2 text-sm font-medium transition xl:px-4 ${
       active
-        ? "bg-primary-50 text-primary-900"
-        : "text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900"
+        ? "bg-white/15 text-white"
+        : "text-white/70 hover:bg-white/10 hover:text-white"
     }`;
   };
 
   return (
+    <MotionConfig reducedMotion="user">
     <div
       className={`${outfit.variable} ${manrope.variable} min-h-dvh bg-[#f4f7f5] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] font-[family-name:var(--font-landing-body)] text-zinc-900 antialiased`}
     >
       <motion.div
-        className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-primary-500 via-primary-600 to-emerald-600"
+        className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#6fcf8b] to-[#a7efb8]"
         style={{ scaleX }}
         aria-hidden
       />
@@ -969,27 +887,27 @@ export default function Home() {
         }}
       />
 
-      <header className="sticky top-0 z-50 border-b border-zinc-200/70 bg-white/70 pt-[env(safe-area-inset-top)] backdrop-blur-xl supports-[backdrop-filter]:bg-white/55">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07100b] pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex min-h-[3.5rem] max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:min-h-[4.25rem] sm:gap-4 sm:px-6 sm:py-0 lg:px-8">
           <Link
             href="/"
             className="flex min-w-0 shrink items-center gap-2.5"
             onClick={() => setMobileNavOpen(false)}
           >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-gradient-to-br from-primary-500 to-primary-800 shadow-md shadow-primary-500/25 ring-4 ring-white">
-              <School className="h-5 w-5 text-white" aria-hidden />
+            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-2xl bg-[#a7efb8]">
+              <School className="h-5 w-5 text-[#07100b]" aria-hidden />
             </span>
             <div className="min-w-0 leading-tight">
-              <span className="block truncate font-[family-name:var(--font-landing-display)] text-sm font-semibold tracking-tight text-zinc-900 sm:text-base">
+              <span className="block truncate font-[family-name:var(--font-landing-display)] text-sm font-semibold tracking-tight text-white sm:text-base">
                 mAI-school
               </span>
-              <span className="hidden text-xs font-medium text-zinc-500 xs:block">
+              <span className="hidden text-xs font-medium text-white/65 xs:block">
                 School management
               </span>
             </div>
           </Link>
           <nav
-            className="hidden items-center gap-0.5 rounded-full border border-zinc-200/80 bg-white/90 p-1 shadow-sm lg:flex"
+            className="hidden items-center gap-0.5 lg:flex"
             aria-label="Primary"
           >
             {LANDING_NAV_LINKS.map(([href, label]) => (
@@ -1001,14 +919,14 @@ export default function Home() {
           <div className="hidden items-center gap-2 lg:flex lg:gap-3">
             <Link
               href="/login"
-              className="rounded-full px-3 py-2.5 text-sm font-semibold text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 lg:px-4"
+              className="rounded-full px-3 py-2.5 text-sm font-semibold text-white/75 transition hover:bg-white/10 hover:text-white lg:px-4"
               title="MAI platform administrators only"
             >
               Platform sign in
             </Link>
             <Link
               href="/onboarding"
-              className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-zinc-900/15 transition hover:bg-zinc-800"
+              className="landing-shine inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#a7efb8] px-4 py-2.5 text-sm font-semibold text-[#07100b] transition hover:bg-white"
             >
               Start online
               <ArrowRight className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
@@ -1018,14 +936,14 @@ export default function Home() {
           <div className="flex shrink-0 items-center gap-2 lg:hidden">
             <Link
               href="/onboarding"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full bg-zinc-900 px-3 text-xs font-semibold text-white shadow-md xs:px-4 xs:text-sm"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1 rounded-full bg-[#a7efb8] px-3 text-xs font-semibold text-[#07100b] xs:px-4 xs:text-sm"
             >
               Start
               <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
             <button
               type="button"
-              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-zinc-200/90 bg-white text-zinc-800 shadow-sm transition hover:bg-zinc-50"
+              className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-white transition hover:bg-white/10"
               aria-expanded={mobileNavOpen}
               aria-controls="landing-mobile-nav"
               aria-label={mobileNavOpen ? "Close menu" : "Open menu"}
@@ -1047,30 +965,30 @@ export default function Home() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-zinc-200/80 bg-white/95 lg:hidden"
+              className="overflow-hidden border-t border-white/10 bg-[#07100b] lg:hidden"
             >
               <div className="max-h-[min(32rem,calc(100dvh-5rem))] space-y-0.5 overflow-y-auto px-3 py-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5">
                 {LANDING_NAV_LINKS.map(([href, label]) => (
                   <a
                     key={href}
                     href={href}
-                    className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium text-zinc-800 transition hover:bg-zinc-100"
+                    className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-medium text-white transition hover:bg-white/10"
                     onClick={() => setMobileNavOpen(false)}
                   >
                     {label}
                   </a>
                 ))}
-                <div className="my-2 border-t border-zinc-100" aria-hidden />
+                <div className="my-2 border-t border-white/10" aria-hidden />
                 <Link
                   href="/login"
-                  className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-semibold text-zinc-700 transition hover:bg-zinc-100"
+                  className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-semibold text-white/80 transition hover:bg-white/10"
                   onClick={() => setMobileNavOpen(false)}
                 >
                   Platform sign in
                 </Link>
                 <a
                   href="mailto:?subject=mAI-school%20%E2%80%94%20Talk%20to%20sales"
-                  className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-semibold text-primary-800 transition hover:bg-primary-50"
+                  className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-semibold text-[#a7efb8] transition hover:bg-white/10"
                   onClick={() => setMobileNavOpen(false)}
                 >
                   Contact sales
@@ -1080,67 +998,66 @@ export default function Home() {
           )}
         </AnimatePresence>
       </header>
+      <div
+        className="h-[calc(env(safe-area-inset-top)+3.75rem)] bg-[#07100b] sm:h-[calc(env(safe-area-inset-top)+4.25rem)]"
+        aria-hidden
+      />
 
-      {/* Hero — one composition */}
-      <section className="relative overflow-hidden border-b border-zinc-200/60">
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,#eef6ef_0%,#f4f7f5_45%,#ffffff_100%)]" />
-        <div className="relative mx-auto max-w-6xl px-4 pb-4 pt-16 text-center sm:px-6 sm:pt-20 lg:px-8 lg:pt-24">
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="font-[family-name:var(--font-landing-display)] text-4xl font-semibold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl"
-          >
-            mAI-school
-          </motion.p>
-          <motion.h1
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.05 }}
-            className="mx-auto mt-5 max-w-3xl font-[family-name:var(--font-landing-display)] text-2xl font-medium leading-snug tracking-tight text-zinc-800 sm:text-3xl lg:text-4xl lg:leading-[1.2]"
-          >
-            The calm, modern way to run your institute
-          </motion.h1>
-          <motion.p
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-zinc-600 sm:text-lg"
-          >
-            Attendance, fees, exams, and campus communication—each school on its own subdomain,
-            with data that stays yours.
-          </motion.p>
+      <section className="landing-hero relative overflow-hidden text-white">
+        <div className="relative mx-auto max-w-6xl px-4 pb-16 pt-10 sm:px-6 sm:pb-20 sm:pt-14 lg:px-8">
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-10">
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+              className="text-balance font-[family-name:var(--font-landing-display)] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:col-span-7 lg:text-6xl"
+            >
+              The calm, modern way to <span className="text-[#a7efb8]">run your institute</span>
+            </motion.h1>
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, delay: 0.08, ease: [0.22, 1, 0.36, 1] }}
+              className="lg:col-span-5"
+            >
+              <p className="max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+                Attendance, fees, exams, and campus communication—each school on its own subdomain,
+                with data that stays yours.
+              </p>
+              <div className="mt-5 flex flex-wrap gap-3">
+                <Link
+                  href="/onboarding"
+                  className="landing-shine group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#a7efb8] px-6 text-base font-semibold text-[#07100b] transition hover:bg-white"
+                >
+                  Start online
+                  <ArrowRight
+                    className="h-5 w-5 transition-transform group-hover:translate-x-0.5"
+                    aria-hidden
+                  />
+                </Link>
+                <a
+                  href="mailto:?subject=mAI-school%20%E2%80%94%20Talk%20to%20sales"
+                  className="inline-flex h-12 items-center justify-center rounded-full border border-white/25 px-6 text-base font-semibold text-white transition hover:border-white/50 hover:bg-white/10"
+                >
+                  Talk to sales
+                </a>
+              </div>
+            </motion.div>
+          </div>
+
           <motion.div
-            initial={{ opacity: 0, y: 12 }}
+            initial={{ opacity: 0, y: 40 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.15 }}
-            className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row"
+            transition={{ duration: 0.8, delay: 0.15, ease: [0.22, 1, 0.36, 1] }}
+            className="mt-8 sm:mt-10"
           >
-            <Link
-              href="/onboarding"
-              className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-primary-600 px-8 text-base font-semibold text-white shadow-lg shadow-primary-600/25 transition hover:bg-primary-700 sm:w-auto"
-            >
-              Start online
-              <ArrowRight className="h-5 w-5" aria-hidden />
-            </Link>
-            <a
-              href="mailto:?subject=mAI-school%20%E2%80%94%20Talk%20to%20sales"
-              className="inline-flex h-12 w-full items-center justify-center rounded-full border border-zinc-300 bg-white/80 px-8 text-base font-semibold text-zinc-800 shadow-sm transition hover:border-zinc-400 hover:bg-white sm:w-auto"
-            >
-              Talk to sales
-            </a>
+            <HeroVideo />
           </motion.div>
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.25 }}
-            className="mx-auto mt-4 max-w-md text-sm text-zinc-500"
-          >
+
+          <p className="mt-8 border-t border-white/10 pt-6 text-sm text-white/65">
             School staff & students: use the sign-in link your institute shared—not this page.
-          </motion.p>
+          </p>
         </div>
-        <HeroPreview />
-        <div className="h-10 sm:h-14" />
       </section>
 
       {/* About / product */}
@@ -1151,7 +1068,8 @@ export default function Home() {
             title="One platform. Many schools. Zero shared chaos."
             description="mAI-school is built for institutes that want modern operations without losing their identity—your URL, your branding, your data."
           />
-          <div className="mt-14 grid gap-6 lg:grid-cols-3">
+          <TenantDiagram />
+          <div className="mt-16 grid gap-10 lg:grid-cols-3">
             {[
               {
                 icon: Globe,
@@ -1175,15 +1093,15 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: i * 0.06 }}
-                className="rounded-3xl border border-zinc-200/90 bg-[#f7faf8] p-7 transition hover:border-primary-200 hover:bg-white hover:shadow-md"
+                className="flex gap-4"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-white text-primary-700 shadow-sm ring-1 ring-zinc-100">
-                  <block.icon className="h-5 w-5" />
-                </span>
-                <h3 className="mt-5 font-[family-name:var(--font-landing-display)] text-lg font-semibold text-zinc-900">
-                  {block.title}
-                </h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{block.text}</p>
+                <block.icon className="mt-1 h-6 w-6 shrink-0 text-primary-800" aria-hidden />
+                <div>
+                  <h3 className="font-[family-name:var(--font-landing-display)] text-xl font-semibold text-zinc-900">
+                    {block.title}
+                  </h3>
+                  <p className="mt-2 text-base leading-relaxed text-zinc-600">{block.text}</p>
+                </div>
               </motion.article>
             ))}
           </div>
@@ -1218,35 +1136,15 @@ export default function Home() {
       </section>
 
       {/* Features */}
-      <section id="features" className="scroll-mt-24 border-b border-zinc-200/80 bg-white py-20 sm:py-24">
+      <section id="features" className="landing-hero scroll-mt-16 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
+            light
             eyebrow="Inside the product"
             title="Less admin drag. More time for learning."
             description="The outcomes schools feel first—not a spec sheet, just what your team uses every day."
           />
-          <div className="mt-16 grid gap-5 sm:grid-cols-2 lg:grid-cols-4 lg:gap-6">
-            {productFeatures.map((f, i) => (
-              <motion.article
-                key={f.title}
-                initial={{ opacity: 0, y: 18 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-30px" }}
-                transition={{ duration: 0.45, delay: i * 0.03 }}
-                whileHover={{ y: -4 }}
-                className="group relative overflow-hidden rounded-2xl border border-zinc-200/90 bg-[#f7faf8] p-6 shadow-sm transition hover:border-primary-200/80 hover:bg-white hover:shadow-md"
-              >
-                <div className="absolute -right-8 -top-8 h-24 w-24 rounded-full bg-primary-100/50 opacity-0 transition group-hover:opacity-100" />
-                <span className="relative flex h-12 w-12 items-center justify-center rounded-2xl bg-white text-primary-600 shadow-sm ring-1 ring-zinc-100">
-                  <f.icon className="h-6 w-6" aria-hidden />
-                </span>
-                <h3 className="relative mt-5 font-[family-name:var(--font-landing-display)] text-base font-semibold text-zinc-900">
-                  {f.title}
-                </h3>
-                <p className="relative mt-2 text-sm leading-relaxed text-zinc-600">{f.description}</p>
-              </motion.article>
-            ))}
-          </div>
+          <FeatureBento features={productFeatures} />
         </div>
       </section>
 
@@ -1293,7 +1191,7 @@ export default function Home() {
                 transition={{ delay: i * 0.06 }}
                 className={`relative flex flex-col rounded-3xl border p-8 ${
                   plan.featured
-                    ? "border-primary-500/40 bg-gradient-to-b from-primary-50/90 to-white shadow-lg shadow-primary-900/5 ring-1 ring-primary-500/20"
+                    ? "border-primary-500 bg-gradient-to-b from-primary-50 to-white shadow-lg shadow-primary-900/5 ring-1 ring-primary-200"
                     : "border-zinc-200 bg-zinc-50/40"
                 }`}
               >
@@ -1332,7 +1230,7 @@ export default function Home() {
                 ) : (
                   <Link
                     href={plan.cta.href}
-                    className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary-600 px-5 text-sm font-semibold text-white transition hover:bg-primary-700"
+                    className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary-900 px-5 text-sm font-semibold text-white transition hover:bg-primary-800"
                   >
                     {plan.cta.label}
                   </Link>
@@ -1358,36 +1256,25 @@ export default function Home() {
             title="Answers before you commit"
             description="Everything institutes usually ask before starting online or booking a sales call."
           />
-          <div className="mt-2 flex justify-center">
-            <HelpCircle className="h-5 w-5 text-primary-600/70" aria-hidden />
-          </div>
           <FaqAccordion />
         </div>
       </section>
 
       {/* Final CTA */}
-      <section className="relative overflow-hidden bg-zinc-900 py-20 sm:py-24">
-        <div
-          className="pointer-events-none absolute inset-0 opacity-40"
-          aria-hidden
-          style={{
-            background:
-              "radial-gradient(600px 300px at 20% 0%, rgba(136,179,138,0.35), transparent), radial-gradient(500px 280px at 90% 100%, rgba(77,124,120,0.25), transparent)",
-          }}
-        />
+      <section className="landing-hero relative overflow-hidden py-20 sm:py-24">
         <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div {...fadeUp}>
             <h2 className="font-[family-name:var(--font-landing-display)] text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Bring mAI-school to your institute
             </h2>
-            <p className="mx-auto mt-4 max-w-lg text-zinc-400">
+            <p className="mx-auto mt-4 max-w-lg text-white/75">
               Spin up your tenant online, or start with a conversation—we provision subdomain,
               login, and first admin so your team can focus on students.
             </p>
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/onboarding"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-white px-8 text-base font-semibold text-zinc-900 shadow-lg transition hover:bg-zinc-100 sm:w-auto"
+                className="landing-shine inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#a7efb8] px-8 text-base font-semibold text-[#07100b] transition hover:bg-white sm:w-auto"
               >
                 Start online
                 <ArrowRight className="h-5 w-5" aria-hidden />
@@ -1399,7 +1286,7 @@ export default function Home() {
                 Contact sales
               </a>
             </div>
-            <p className="mx-auto mt-4 max-w-md text-xs text-zinc-500">
+            <p className="mx-auto mt-5 max-w-md text-sm text-white/65">
               Institute staff and students: use your school’s sign-in link—not platform admin.
             </p>
           </motion.div>
@@ -1503,5 +1390,6 @@ export default function Home() {
         </div>
       </footer>
     </div>
+    </MotionConfig>
   );
 }
