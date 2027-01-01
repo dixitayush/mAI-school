@@ -46,6 +46,62 @@
   --transition-slow: 500ms cubic-bezier(0.4, 0, 0.2, 1);
 }
 
+/* Dark theme for the hand-written CSS below; Tailwind colours are themed in tailwind.config.js. */
+@media screen {
+  .dark {
+    --accent: #23402a;
+    --accent-light: #1b2f22;
+    --bg-primary: #07100b;
+    --bg-secondary: #0f1c15;
+    --bg-tertiary: #14241b;
+    --text-primary: #f3f8f5;
+    --text-secondary: #a3b5aa;
+    --text-tertiary: #8fa498;
+    --border-light: #24392d;
+    --border-medium: #38543f;
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.4);
+    --shadow-md: 0 4px 10px -2px rgb(0 0 0 / 0.5);
+    --shadow-lg: 0 12px 24px -6px rgb(0 0 0 / 0.55);
+    --shadow-xl: 0 24px 40px -10px rgb(0 0 0 / 0.6);
+  }
+
+  /* Landing, onboarding and sign-in use bg-white/5 as a light overlay, not as a card surface. */
+  .dark .public-page {
+    --bg-white: 255 255 255;
+    --bd-white: 255 255 255;
+  }
+
+  /* Solid primary fills are mint in the dark theme, so white labels switch to ink. */
+  .dark :is(.bg-primary-500, .bg-primary-600, .bg-primary-700).text-white {
+    color: #07100b;
+  }
+
+  /* Recharts draws inline greys and a white tooltip. */
+  .dark .recharts-cartesian-grid line {
+    stroke: #24392d;
+  }
+
+  .dark .recharts-cartesian-axis-tick-value,
+  .dark .recharts-legend-item-text {
+    fill: #a3b5aa;
+  }
+
+  .dark .recharts-default-tooltip {
+    background-color: #14241b !important;
+    border: 1px solid #38543f !important;
+    color: #f3f8f5;
+  }
+
+  .dark .recharts-tooltip-cursor {
+    fill: rgb(255 255 255 / 0.05);
+  }
+}
+
+/* Fields without their own background follow the theme; zero specificity so utilities win. */
+:where(.dark) :where(input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), select, textarea) {
+  background-color: var(--bg-secondary);
+}
+
 * {
   box-sizing: border-box;
   padding: 0;
@@ -465,6 +521,25 @@ select:disabled {
 
 .landing-rail::-webkit-scrollbar {
   display: none;
+}
+
+/* Landing page: player sizes itself so the whole video fits the first screen, or fills full screen */
+@media (min-width: 1024px) {
+  .landing-player-inner {
+    width: clamp(44rem, calc((100svh - 21.5rem) * 16 / 9), 100%);
+  }
+}
+
+.landing-player:fullscreen {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  overflow: auto;
+  background: #07100b;
+}
+
+.landing-player:fullscreen .landing-player-inner {
+  width: min(100%, calc((100vh - 15rem) * 16 / 9));
 }
 
 /* Landing page: video seek bar */

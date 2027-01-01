@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { Outfit, Manrope } from "next/font/google";
 import { useCallback, useEffect, useId, useMemo, useState } from "react";
 import {
   AnimatePresence,
@@ -45,18 +44,7 @@ import {
 import FeatureBento from "@/components/landing/FeatureBento";
 import HeroVideo, { playHeroChapter } from "@/components/landing/HeroVideo";
 import TenantDiagram from "@/components/landing/TenantDiagram";
-
-const outfit = Outfit({
-  subsets: ["latin"],
-  variable: "--font-landing-display",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin"],
-  variable: "--font-landing-body",
-  display: "swap",
-});
+import { publicPageClass } from "@/lib/landingFonts";
 
 const LANDING_NAV_LINKS = [
   ["#about", "Product"],
@@ -333,27 +321,15 @@ function formatInr(n) {
   }).format(n);
 }
 
-function SectionHeading({ eyebrow, title, description, light = false }) {
+function SectionHeading({ eyebrow, title, description }) {
   return (
     <motion.div {...fadeUp} className="mx-auto max-w-2xl text-center">
-      <p
-        className={`text-xs font-semibold uppercase tracking-[0.18em] ${
-          light ? "text-[#a7efb8]" : "text-primary-800"
-        }`}
-      >
-        {eyebrow}
-      </p>
-      <h2
-        className={`mt-3 text-balance font-[family-name:var(--font-landing-display)] text-3xl font-semibold tracking-tight sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15] ${
-          light ? "text-white" : "text-zinc-900"
-        }`}
-      >
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-mint">{eyebrow}</p>
+      <h2 className="mt-3 text-balance font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl lg:text-[2.75rem] lg:leading-[1.15]">
         {title}
       </h2>
       {description ? (
-        <p className={`mt-4 text-balance text-base leading-relaxed sm:text-lg ${light ? "text-white/70" : "text-zinc-600"}`}>
-          {description}
-        </p>
+        <p className="mt-4 text-balance text-base leading-relaxed text-white/75 sm:text-lg">{description}</p>
       ) : null}
     </motion.div>
   );
@@ -423,11 +399,11 @@ function HowItWorksInteractive() {
     >
       <div className="mb-8 space-y-4">
         <div
-          className="flex h-1.5 overflow-hidden rounded-full bg-zinc-200/90"
+          className="flex h-1.5 overflow-hidden rounded-full bg-white/15"
           aria-hidden
         >
           <motion.div
-            className="h-full rounded-full bg-gradient-to-r from-primary-500 to-primary-700"
+            className="h-full rounded-full bg-gradient-to-r from-mint to-mint"
             initial={false}
             animate={{ width: `${progress}%` }}
             transition={
@@ -452,15 +428,15 @@ function HowItWorksInteractive() {
                 aria-controls={panelId}
                 tabIndex={isActive ? 0 : -1}
                 onClick={() => go(i)}
-                className={`flex min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 sm:flex-initial sm:px-4 ${
+                className={`flex min-w-0 flex-1 items-center justify-center gap-2 rounded-2xl border px-3 py-2.5 text-left text-sm font-semibold transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint sm:flex-initial sm:px-4 ${
                   isActive
-                    ? "border-primary-300 bg-white text-primary-900 shadow-md shadow-primary-900/5 ring-2 ring-primary-200"
-                    : "border-zinc-200/90 bg-white/60 text-zinc-600 hover:border-zinc-300 hover:bg-white hover:text-zinc-900"
+                    ? "border-mint/60 bg-white/5 text-mint shadow-md shadow-black/20 ring-2 ring-mint/25"
+                    : "border-white/10 bg-white/5 text-white/75 hover:border-white/25 hover:bg-white/10 hover:text-white"
                 }`}
               >
                 <span
                   className={`flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-xs font-bold ${
-                    isActive ? "bg-primary-600 text-white" : "bg-zinc-100 text-zinc-500"
+                    isActive ? "bg-mint text-ink" : "bg-white/10 text-white/65"
                   }`}
                 >
                   {item.step}
@@ -492,21 +468,21 @@ function HowItWorksInteractive() {
                     aria-controls={panelId}
                     tabIndex={isActive ? 0 : -1}
                     onClick={() => go(i)}
-                    className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
+                    className={`relative z-10 flex h-11 w-11 items-center justify-center rounded-2xl text-sm font-bold shadow-sm transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${
                       isActive
-                        ? "bg-primary-600 text-white shadow-primary-600/25 ring-4 ring-primary-100"
+                        ? "bg-mint text-ink shadow-black/20 ring-4 ring-mint/25"
                         : isPast
-                          ? "bg-primary-100 text-primary-800 ring-2 ring-primary-200 hover:bg-primary-200/80"
-                          : "bg-zinc-100 text-zinc-500 ring-2 ring-transparent hover:bg-zinc-200"
+                          ? "bg-mint/15 text-mint ring-2 ring-mint/25 hover:bg-mint/20"
+                          : "bg-white/10 text-white/65 ring-2 ring-transparent hover:bg-white/15"
                     }`}
                   >
                     {isPast ? <Check className="h-5 w-5" strokeWidth={2.5} aria-hidden /> : item.step}
                   </button>
                   {i < onboardingSteps.length - 1 && (
                     <div className="relative mt-1 h-12 w-0.5 shrink-0" aria-hidden>
-                      <div className="absolute inset-0 rounded-full bg-zinc-200" />
+                      <div className="absolute inset-0 rounded-full bg-white/15" />
                       <motion.div
-                        className="absolute left-0 top-0 w-full rounded-full bg-primary-400"
+                        className="absolute left-0 top-0 w-full rounded-full bg-mint"
                         initial={false}
                         animate={{
                           height: i < active ? "100%" : i === active ? "50%" : "0%",
@@ -524,22 +500,22 @@ function HowItWorksInteractive() {
                   type="button"
                   tabIndex={-1}
                   onClick={() => go(i)}
-                  className={`group mb-2 min-w-0 flex-1 rounded-2xl border px-5 py-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary-600 ${
+                  className={`group mb-2 min-w-0 flex-1 rounded-2xl border px-5 py-4 text-left transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint ${
                     isActive
-                      ? "border-primary-200 bg-white shadow-lg shadow-zinc-200/50 ring-1 ring-primary-200"
-                      : "border-transparent bg-transparent hover:border-zinc-200/80 hover:bg-white/80"
+                      ? "border-mint/25 bg-white/5 shadow-lg shadow-black/20 ring-1 ring-mint/25"
+                      : "border-transparent bg-transparent hover:border-white/10 hover:bg-white/10"
                   }`}
                 >
                   <div className="flex items-start justify-between gap-2">
-                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-primary-50 text-primary-700">
+                    <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-mint/10 text-mint">
                       <item.icon className="h-5 w-5" aria-hidden />
                     </span>
                     {isActive && (
-                      <ChevronRight className="h-5 w-5 shrink-0 text-primary-500" aria-hidden />
+                      <ChevronRight className="h-5 w-5 shrink-0 text-mint" aria-hidden />
                     )}
                   </div>
-                  <h3 className="mt-3 text-base font-semibold text-zinc-900">{item.title}</h3>
-                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-zinc-500">
+                  <h3 className="mt-3 text-base font-semibold text-white">{item.title}</h3>
+                  <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-white/65">
                     {item.description}
                   </p>
                 </button>
@@ -555,10 +531,10 @@ function HowItWorksInteractive() {
             aria-labelledby={activeTabLabelId}
             tabIndex={0}
             onKeyDown={onPanelKeyDown}
-            className="relative overflow-hidden rounded-3xl border border-zinc-200/90 bg-white p-6 shadow-xl shadow-zinc-200/40 outline-none ring-zinc-900/5 focus-visible:ring-2 focus-visible:ring-primary-500 sm:p-8 lg:min-h-[420px] lg:p-10"
+            className="relative overflow-hidden rounded-3xl border border-white/10 bg-white/5 p-6 shadow-xl shadow-black/20 outline-none ring-white/25 focus-visible:ring-2 focus-visible:ring-mint/60 sm:p-8 lg:min-h-[420px] lg:p-10"
           >
-            <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-primary-100/60 blur-3xl" />
-            <div className="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-emerald-100/40 blur-3xl" />
+            <div className="pointer-events-none absolute -right-20 -top-20 h-56 w-56 rounded-full bg-mint/10 blur-3xl" />
+            <div className="pointer-events-none absolute -bottom-24 -left-16 h-48 w-48 rounded-full bg-mint/10 blur-3xl" />
 
             <AnimatePresence mode="wait" initial={false}>
               <motion.div
@@ -570,34 +546,34 @@ function HowItWorksInteractive() {
                 className="relative"
               >
                 <div className="flex flex-wrap items-center gap-3">
-                  <span className="inline-flex items-center rounded-full bg-zinc-100 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-zinc-600">
+                  <span className="inline-flex items-center rounded-full bg-white/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-white/75">
                     Step {current.step} of {onboardingSteps.length}
                   </span>
-                  <span className="inline-flex h-12 w-12 items-center justify-center rounded-2xl bg-primary-600 text-white shadow-md shadow-primary-600/25">
+                  <span className="bg-mint inline-flex h-12 w-12 items-center justify-center rounded-2xl text-ink ">
                     <current.icon className="h-6 w-6" aria-hidden />
                   </span>
                 </div>
-                <h3 className="mt-6 font-[family-name:var(--font-landing-display)] text-2xl font-semibold tracking-tight text-zinc-900 sm:text-3xl">
+                <h3 className="mt-6 font-display text-2xl font-semibold tracking-tight text-white sm:text-3xl">
                   {current.title}
                 </h3>
-                <p className="mt-4 text-base leading-relaxed text-zinc-600">{current.description}</p>
+                <p className="mt-4 text-base leading-relaxed text-white/75">{current.description}</p>
                 <ul className="mt-8 space-y-3">
                   {current.bullets.map((line) => (
-                    <li key={line} className="flex gap-3 text-sm text-zinc-700">
-                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-primary-50 text-primary-700">
+                    <li key={line} className="flex gap-3 text-sm text-white/85">
+                      <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-mint/10 text-mint">
                         <Check className="h-3.5 w-3.5" strokeWidth={2.5} aria-hidden />
                       </span>
                       <span className="leading-relaxed">{line}</span>
                     </li>
                   ))}
                 </ul>
-                <div className="mt-10 flex flex-col gap-3 border-t border-zinc-100 pt-8 sm:flex-row sm:items-center sm:justify-between">
+                <div className="mt-10 flex flex-col gap-3 border-t border-white/10 pt-8 sm:flex-row sm:items-center sm:justify-between">
                   <div className="flex shrink-0 gap-2">
                     <button
                       type="button"
                       onClick={() => go(active - 1)}
                       disabled={active === 0}
-                      className="rounded-full border border-zinc-200 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-700 shadow-sm transition hover:bg-zinc-50 disabled:pointer-events-none disabled:opacity-40"
+                      className="rounded-full border border-white/10 bg-white/5 px-4 py-2.5 text-sm font-semibold text-white/85 shadow-sm transition hover:bg-white/10 disabled:pointer-events-none disabled:opacity-40"
                     >
                       Back
                     </button>
@@ -605,13 +581,13 @@ function HowItWorksInteractive() {
                       type="button"
                       onClick={() => go(active + 1)}
                       disabled={active === onboardingSteps.length - 1}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-full bg-zinc-900 px-4 py-2.5 text-sm font-semibold text-white shadow-md transition hover:bg-zinc-800 disabled:pointer-events-none disabled:opacity-40"
+                      className="bg-mint hover:bg-white inline-flex items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-sm font-semibold text-ink shadow-md transition disabled:pointer-events-none disabled:opacity-40"
                     >
                       Next step
                       <ChevronRight className="h-4 w-4" aria-hidden />
                     </button>
                   </div>
-                  <p className="text-xs leading-relaxed text-zinc-400">
+                  <p className="text-xs leading-relaxed text-white/60">
                     Focus this card, then use arrow keys to move between steps.
                   </p>
                 </div>
@@ -646,14 +622,14 @@ function AudienceTabs() {
               aria-selected={isActive}
               onClick={() => setActive(i)}
               className={`relative inline-flex min-h-[44px] items-center rounded-full px-5 text-sm font-semibold transition-colors ${
-                isActive ? "text-white" : "text-zinc-600 hover:text-zinc-900"
+                isActive ? "text-ink" : "text-white/75 hover:text-white"
               }`}
             >
               {isActive && (
                 <motion.span
                   layoutId="audience-pill"
                   transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                  className="absolute inset-0 rounded-full bg-primary-900"
+                  className="absolute inset-0 rounded-full bg-mint"
                 />
               )}
               <span className="relative inline-flex items-center gap-2">
@@ -672,22 +648,22 @@ function AudienceTabs() {
           animate={{ opacity: 1, y: 0 }}
           exit={reduceMotion ? undefined : { opacity: 0, y: -8 }}
           transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-          className="mx-auto mt-8 max-w-3xl rounded-3xl border border-zinc-200/90 bg-white p-8 shadow-lg shadow-zinc-200/40 sm:p-10"
+          className="mx-auto mt-8 max-w-3xl rounded-3xl border border-white/10 bg-white/5 p-8 shadow-lg shadow-black/20 sm:p-10"
           role="tabpanel"
         >
           <div className="flex items-start gap-4">
-            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
+            <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl bg-mint/10 text-mint">
               <current.icon className="h-6 w-6" aria-hidden />
             </span>
             <div>
-              <h3 className="font-[family-name:var(--font-landing-display)] text-xl font-semibold text-zinc-900 sm:text-2xl">
+              <h3 className="font-display text-xl font-semibold text-white sm:text-2xl">
                 {current.title}
               </h3>
-              <p className="mt-3 text-base leading-relaxed text-zinc-600">{current.body}</p>
+              <p className="mt-3 text-base leading-relaxed text-white/75">{current.body}</p>
               <ul className="mt-6 space-y-2.5">
                 {current.points.map((p) => (
-                  <li key={p} className="flex gap-3 text-sm text-zinc-700">
-                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" strokeWidth={2.5} />
+                  <li key={p} className="flex gap-3 text-sm text-white/85">
+                    <Check className="mt-0.5 h-4 w-4 shrink-0 text-mint" strokeWidth={2.5} />
                     {p}
                   </li>
                 ))}
@@ -695,7 +671,7 @@ function AudienceTabs() {
               <button
                 type="button"
                 onClick={() => playHeroChapter(current.id)}
-                className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-primary-50 px-5 text-sm font-semibold text-primary-900 transition hover:bg-primary-100"
+                className="mt-7 inline-flex min-h-[44px] items-center gap-2 rounded-full bg-mint/10 px-5 text-sm font-semibold text-mint transition hover:bg-mint/20"
               >
                 <Play className="h-4 w-4" fill="currentColor" aria-hidden />
                 Watch the {current.id} chapter
@@ -713,15 +689,15 @@ function PricingEstimator() {
   const monthly = useMemo(() => students * 30, [students]);
 
   return (
-    <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-zinc-200 bg-zinc-50/80 p-6 sm:p-8">
+    <div className="mx-auto mt-10 max-w-xl rounded-3xl border border-white/10 bg-white/5 p-6 sm:p-8">
       <div className="flex items-end justify-between gap-4">
         <div>
-          <p className="text-sm font-semibold text-zinc-800">Estimate your monthly cost</p>
-          <p className="mt-1 text-xs text-zinc-500">Self-serve rate · ₹30 × students</p>
+          <p className="text-sm font-semibold text-white">Estimate your monthly cost</p>
+          <p className="mt-1 text-xs text-white/65">Self-serve rate · ₹30 × students</p>
         </div>
-        <p className="font-[family-name:var(--font-landing-display)] text-2xl font-semibold tabular-nums text-primary-800 sm:text-3xl">
+        <p className="font-display text-2xl font-semibold tabular-nums text-mint sm:text-3xl">
           {formatInr(monthly)}
-          <span className="ml-1 text-sm font-medium text-zinc-500">/mo</span>
+          <span className="ml-1 text-sm font-medium text-white/65">/mo</span>
         </p>
       </div>
       <div className="mt-6 flex items-center gap-3">
@@ -729,7 +705,7 @@ function PricingEstimator() {
           type="button"
           aria-label="Decrease students"
           onClick={() => setStudents((s) => Math.max(50, s - 50))}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition hover:bg-zinc-50"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/85 transition hover:bg-white/10"
         >
           <Minus className="h-4 w-4" />
         </button>
@@ -740,19 +716,19 @@ function PricingEstimator() {
           step={50}
           value={students}
           onChange={(e) => setStudents(Number(e.target.value))}
-          className="h-2 w-full cursor-pointer appearance-none rounded-full bg-zinc-200 accent-primary-600"
+          className="h-2 w-full cursor-pointer appearance-none rounded-full bg-white/15 accent-mint"
           aria-label="Number of students"
         />
         <button
           type="button"
           aria-label="Increase students"
           onClick={() => setStudents((s) => Math.min(2000, s + 50))}
-          className="flex h-10 w-10 items-center justify-center rounded-xl border border-zinc-200 bg-white text-zinc-700 transition hover:bg-zinc-50"
+          className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 bg-white/5 text-white/85 transition hover:bg-white/10"
         >
           <Plus className="h-4 w-4" />
         </button>
       </div>
-      <p className="mt-3 text-center text-sm font-medium text-zinc-700">
+      <p className="mt-3 text-center text-sm font-medium text-white/85">
         <span className="tabular-nums">{students.toLocaleString("en-IN")}</span> students
       </p>
     </div>
@@ -764,7 +740,7 @@ function FaqAccordion() {
   const reduceMotion = useReducedMotion();
 
   return (
-    <div className="mx-auto mt-12 max-w-3xl divide-y divide-zinc-200 rounded-3xl border border-zinc-200/90 bg-white shadow-sm">
+    <div className="mx-auto mt-12 max-w-3xl divide-y divide-white/10 rounded-3xl border border-white/10 bg-white/5 shadow-sm">
       {faqItems.map((item, i) => {
         const isOpen = open === i;
         return (
@@ -773,16 +749,16 @@ function FaqAccordion() {
               type="button"
               aria-expanded={isOpen}
               onClick={() => setOpen(isOpen ? -1 : i)}
-              className="flex w-full items-start justify-between gap-4 py-5 text-left transition hover:text-primary-800 sm:py-6"
+              className="flex w-full items-start justify-between gap-4 py-5 text-left transition hover:text-white sm:py-6"
             >
-              <span className="font-[family-name:var(--font-landing-display)] text-base font-semibold text-zinc-900 sm:text-lg">
+              <span className="font-display text-base font-semibold text-white sm:text-lg">
                 {item.q}
               </span>
               <span
                 className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition ${
                   isOpen
-                    ? "border-primary-200 bg-primary-50 text-primary-700"
-                    : "border-zinc-200 bg-zinc-50 text-zinc-500"
+                    ? "border-mint/25 bg-mint/10 text-mint"
+                    : "border-white/10 bg-white/5 text-white/65"
                 }`}
               >
                 <ChevronDown
@@ -800,7 +776,7 @@ function FaqAccordion() {
                   transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <p className="pb-6 text-sm leading-relaxed text-zinc-600 sm:text-base">{item.a}</p>
+                  <p className="pb-6 text-sm leading-relaxed text-white/75 sm:text-base">{item.a}</p>
                 </motion.div>
               )}
             </AnimatePresence>
@@ -862,7 +838,7 @@ export default function Home() {
   return (
     <MotionConfig reducedMotion="user">
     <div
-      className={`${outfit.variable} ${manrope.variable} min-h-dvh bg-[#f4f7f5] ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)] font-[family-name:var(--font-landing-body)] text-zinc-900 antialiased`}
+      className={`${publicPageClass} min-h-dvh bg-ink ps-[env(safe-area-inset-left)] pe-[env(safe-area-inset-right)]`}
     >
       <motion.div
         className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left bg-gradient-to-r from-[#6fcf8b] to-[#a7efb8]"
@@ -870,24 +846,7 @@ export default function Home() {
         aria-hidden
       />
 
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(1000px 520px at 50% -8%, rgba(136, 179, 138, 0.22), transparent 55%), radial-gradient(700px 380px at 0% 40%, rgba(109, 163, 113, 0.08), transparent 50%), radial-gradient(600px 320px at 100% 30%, rgba(77, 124, 120, 0.07), transparent 45%)",
-        }}
-      />
-      <div
-        className="pointer-events-none fixed inset-0 -z-10 opacity-[0.35]"
-        aria-hidden
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%236FA371' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E\")",
-        }}
-      />
-
-      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-[#07100b] pt-[env(safe-area-inset-top)]">
+      <header className="fixed inset-x-0 top-0 z-50 border-b border-white/10 bg-ink pt-[env(safe-area-inset-top)]">
         <div className="mx-auto flex min-h-[3.5rem] max-w-6xl items-center justify-between gap-2 px-3 py-2 sm:min-h-[4.25rem] sm:gap-4 sm:px-6 sm:py-0 lg:px-8">
           <Link
             href="/"
@@ -898,7 +857,7 @@ export default function Home() {
               <School className="h-5 w-5 text-[#07100b]" aria-hidden />
             </span>
             <div className="min-w-0 leading-tight">
-              <span className="block truncate font-[family-name:var(--font-landing-display)] text-sm font-semibold tracking-tight text-white sm:text-base">
+              <span className="block truncate font-display text-sm font-semibold tracking-tight text-white sm:text-base">
                 mAI-school
               </span>
               <span className="hidden text-xs font-medium text-white/65 xs:block">
@@ -926,7 +885,7 @@ export default function Home() {
             </Link>
             <Link
               href="/onboarding"
-              className="landing-shine inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#a7efb8] px-4 py-2.5 text-sm font-semibold text-[#07100b] transition hover:bg-white"
+              className="landing-shine inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-mint px-4 py-2.5 text-sm font-semibold text-ink transition hover:bg-white"
             >
               Start online
               <ArrowRight className="h-4 w-4 shrink-0 opacity-90" aria-hidden />
@@ -965,7 +924,7 @@ export default function Home() {
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
               transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
-              className="overflow-hidden border-t border-white/10 bg-[#07100b] lg:hidden"
+              className="overflow-hidden border-t border-white/10 bg-ink lg:hidden"
             >
               <div className="max-h-[min(32rem,calc(100dvh-5rem))] space-y-0.5 overflow-y-auto px-3 py-3 pb-[max(1rem,env(safe-area-inset-bottom))] sm:px-5">
                 {LANDING_NAV_LINKS.map(([href, label]) => (
@@ -988,7 +947,7 @@ export default function Home() {
                 </Link>
                 <a
                   href="mailto:?subject=mAI-school%20%E2%80%94%20Talk%20to%20sales"
-                  className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-semibold text-[#a7efb8] transition hover:bg-white/10"
+                  className="flex min-h-[48px] items-center rounded-xl px-4 text-base font-semibold text-mint transition hover:bg-white/10"
                   onClick={() => setMobileNavOpen(false)}
                 >
                   Contact sales
@@ -1010,7 +969,7 @@ export default function Home() {
               initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-              className="text-balance font-[family-name:var(--font-landing-display)] text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:col-span-7 lg:text-6xl"
+              className="text-balance font-display text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:col-span-7 lg:text-6xl"
             >
               The calm, modern way to <span className="text-[#a7efb8]">run your institute</span>
             </motion.h1>
@@ -1027,7 +986,7 @@ export default function Home() {
               <div className="mt-5 flex flex-wrap gap-3">
                 <Link
                   href="/onboarding"
-                  className="landing-shine group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-[#a7efb8] px-6 text-base font-semibold text-[#07100b] transition hover:bg-white"
+                  className="landing-shine group inline-flex h-12 items-center justify-center gap-2 rounded-full bg-mint px-6 text-base font-semibold text-ink transition hover:bg-white"
                 >
                   Start online
                   <ArrowRight
@@ -1061,7 +1020,7 @@ export default function Home() {
       </section>
 
       {/* About / product */}
-      <section id="about" className="scroll-mt-24 border-b border-zinc-200/80 bg-white py-20 sm:py-24">
+      <section id="about" className="scroll-mt-16 bg-ink py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="The product"
@@ -1095,12 +1054,12 @@ export default function Home() {
                 transition={{ duration: 0.45, delay: i * 0.06 }}
                 className="flex gap-4"
               >
-                <block.icon className="mt-1 h-6 w-6 shrink-0 text-primary-800" aria-hidden />
+                <block.icon className="mt-1 h-6 w-6 shrink-0 text-mint" aria-hidden />
                 <div>
-                  <h3 className="font-[family-name:var(--font-landing-display)] text-xl font-semibold text-zinc-900">
+                  <h3 className="font-display text-xl font-semibold text-white">
                     {block.title}
                   </h3>
-                  <p className="mt-2 text-base leading-relaxed text-zinc-600">{block.text}</p>
+                  <p className="mt-2 text-base leading-relaxed text-white/75">{block.text}</p>
                 </div>
               </motion.article>
             ))}
@@ -1113,7 +1072,7 @@ export default function Home() {
       {/* How it works */}
       <section
         id="how-it-works"
-        className="scroll-mt-24 border-b border-zinc-200/80 bg-[#f4f7f5] py-20 sm:py-24"
+        className="scroll-mt-16 bg-moss py-20 sm:py-24"
       >
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
@@ -1122,11 +1081,11 @@ export default function Home() {
             description="Self-serve in minutes, or sales-led when you want a guided contract and kickoff. Same product underneath."
           />
           <HowItWorksInteractive />
-          <motion.p {...fadeUp} className="mx-auto mt-14 max-w-2xl text-center text-sm text-zinc-500">
+          <motion.p {...fadeUp} className="mx-auto mt-14 max-w-2xl text-center text-sm text-white/65">
             Questions before step one?{" "}
             <a
               href="mailto:?subject=mAI-school%20%E2%80%94%20Question%20before%20signup"
-              className="font-semibold text-primary-700 underline decoration-primary-300 underline-offset-2 hover:text-primary-800"
+              className="font-semibold text-mint underline decoration-mint/40 underline-offset-2 hover:text-white"
             >
               Email us
             </a>{" "}
@@ -1139,7 +1098,6 @@ export default function Home() {
       <section id="features" className="landing-hero scroll-mt-16 py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
-            light
             eyebrow="Inside the product"
             title="Less admin drag. More time for learning."
             description="The outcomes schools feel first—not a spec sheet, just what your team uses every day."
@@ -1149,7 +1107,7 @@ export default function Home() {
       </section>
 
       {/* Trust */}
-      <section className="border-b border-zinc-200/80 bg-gradient-to-b from-[#f4f7f5] to-white py-16 sm:py-20">
+      <section className="bg-moss py-16 sm:py-20">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {trustPoints.map((block, i) => (
@@ -1159,13 +1117,13 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.05 }}
-                className="rounded-2xl border border-zinc-200/80 bg-white/90 p-6 shadow-sm"
+                className="rounded-2xl border border-white/10 bg-white/5 p-6 shadow-sm"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-primary-50 text-primary-700">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-mint/10 text-mint">
                   <block.icon className="h-5 w-5" />
                 </span>
-                <h3 className="mt-4 text-sm font-semibold text-zinc-900">{block.title}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-zinc-600">{block.text}</p>
+                <h3 className="mt-4 text-sm font-semibold text-white">{block.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-white/75">{block.text}</p>
               </motion.div>
             ))}
           </div>
@@ -1173,7 +1131,7 @@ export default function Home() {
       </section>
 
       {/* Pricing */}
-      <section id="pricing" className="scroll-mt-24 border-b border-zinc-200/80 bg-white py-20 sm:py-24">
+      <section id="pricing" className="scroll-mt-16 bg-ink py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="Pricing"
@@ -1191,31 +1149,31 @@ export default function Home() {
                 transition={{ delay: i * 0.06 }}
                 className={`relative flex flex-col rounded-3xl border p-8 ${
                   plan.featured
-                    ? "border-primary-500 bg-gradient-to-b from-primary-50 to-white shadow-lg shadow-primary-900/5 ring-1 ring-primary-200"
-                    : "border-zinc-200 bg-zinc-50/40"
+                    ? "border-mint/60 bg-gradient-to-b from-mint/10 to-white/5 shadow-lg shadow-black/20 ring-1 ring-mint/25"
+                    : "border-white/10 bg-white/5"
                 }`}
               >
                 <p
                   className={`text-xs font-semibold uppercase tracking-wider ${
-                    plan.featured ? "text-primary-800" : "text-zinc-500"
+                    plan.featured ? "text-mint" : "text-white/65"
                   }`}
                 >
                   {plan.badge}
                 </p>
-                <h3 className="mt-2 font-[family-name:var(--font-landing-display)] text-2xl font-semibold text-zinc-900">
+                <h3 className="mt-2 font-display text-2xl font-semibold text-white">
                   {plan.name}
                 </h3>
                 <div className="mt-4 flex items-baseline gap-2">
-                  <span className="font-[family-name:var(--font-landing-display)] text-4xl font-semibold text-zinc-900">
+                  <span className="font-display text-4xl font-semibold text-white">
                     {plan.priceLabel}
                   </span>
-                  <span className="text-sm text-zinc-500">{plan.priceSuffix}</span>
+                  <span className="text-sm text-white/65">{plan.priceSuffix}</span>
                 </div>
-                <p className="mt-4 flex-1 text-sm leading-relaxed text-zinc-600">{plan.description}</p>
+                <p className="mt-4 flex-1 text-sm leading-relaxed text-white/75">{plan.description}</p>
                 <ul className="mt-6 space-y-3">
                   {plan.highlights.map((h) => (
-                    <li key={h} className="flex gap-3 text-sm text-zinc-700">
-                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-primary-600" strokeWidth={2.5} />
+                    <li key={h} className="flex gap-3 text-sm text-white/85">
+                      <Check className="mt-0.5 h-4 w-4 shrink-0 text-mint" strokeWidth={2.5} />
                       {h}
                     </li>
                   ))}
@@ -1223,14 +1181,14 @@ export default function Home() {
                 {plan.cta.external ? (
                   <a
                     href={plan.cta.href}
-                    className="mt-8 inline-flex h-11 items-center justify-center rounded-full border border-zinc-300 bg-white px-5 text-sm font-semibold text-zinc-900 transition hover:bg-zinc-50"
+                    className="mt-8 inline-flex h-11 items-center justify-center rounded-full border border-white/25 bg-white/5 px-5 text-sm font-semibold text-white transition hover:bg-white/10"
                   >
                     {plan.cta.label}
                   </a>
                 ) : (
                   <Link
                     href={plan.cta.href}
-                    className="mt-8 inline-flex h-11 items-center justify-center rounded-full bg-primary-900 px-5 text-sm font-semibold text-white transition hover:bg-primary-800"
+                    className="bg-mint hover:bg-white mt-8 inline-flex h-11 items-center justify-center rounded-full px-5 text-sm font-semibold text-ink transition "
                   >
                     {plan.cta.label}
                   </Link>
@@ -1241,7 +1199,7 @@ export default function Home() {
 
           <PricingEstimator />
 
-          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-zinc-500">
+          <p className="mx-auto mt-8 max-w-2xl text-center text-xs leading-relaxed text-white/65">
             Roadmap: in-app billing, invoices, and automated payments. Dates vary by market—your
             sales contact can share the latest.
           </p>
@@ -1249,7 +1207,7 @@ export default function Home() {
       </section>
 
       {/* FAQ */}
-      <section id="faq" className="scroll-mt-24 border-b border-zinc-200/80 bg-[#f4f7f5] py-20 sm:py-24">
+      <section id="faq" className="scroll-mt-16 bg-moss py-20 sm:py-24">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <SectionHeading
             eyebrow="FAQ"
@@ -1264,7 +1222,7 @@ export default function Home() {
       <section className="landing-hero relative overflow-hidden py-20 sm:py-24">
         <div className="relative mx-auto max-w-6xl px-4 text-center sm:px-6 lg:px-8">
           <motion.div {...fadeUp}>
-            <h2 className="font-[family-name:var(--font-landing-display)] text-3xl font-semibold tracking-tight text-white sm:text-4xl">
+            <h2 className="font-display text-3xl font-semibold tracking-tight text-white sm:text-4xl">
               Bring mAI-school to your institute
             </h2>
             <p className="mx-auto mt-4 max-w-lg text-white/75">
@@ -1274,14 +1232,14 @@ export default function Home() {
             <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
                 href="/onboarding"
-                className="landing-shine inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-[#a7efb8] px-8 text-base font-semibold text-[#07100b] transition hover:bg-white sm:w-auto"
+                className="landing-shine inline-flex h-12 w-full items-center justify-center gap-2 rounded-full bg-mint px-8 text-base font-semibold text-ink transition hover:bg-white sm:w-auto"
               >
                 Start online
                 <ArrowRight className="h-5 w-5" aria-hidden />
               </Link>
               <a
                 href="mailto:?subject=mAI-school%20%E2%80%94%20Get%20started"
-                className="inline-flex h-12 w-full items-center justify-center rounded-full border border-zinc-600 px-8 text-base font-semibold text-white transition hover:bg-white/10 sm:w-auto"
+                className="inline-flex h-12 w-full items-center justify-center rounded-full border border-white/25 px-8 text-base font-semibold text-white transition hover:bg-white/10 sm:w-auto"
               >
                 Contact sales
               </a>
@@ -1293,99 +1251,99 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="border-t border-zinc-200 bg-white pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-14">
+      <footer className="border-t border-white/10 bg-ink pb-[max(2.5rem,env(safe-area-inset-bottom))] pt-14">
         <div className="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div className="sm:col-span-2 lg:col-span-1">
               <div className="flex items-center gap-2.5">
-                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary-600">
-                  <School className="h-4 w-4 text-white" aria-hidden />
+                <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-mint">
+                  <School className="h-4 w-4 text-ink" aria-hidden />
                 </span>
-                <span className="font-[family-name:var(--font-landing-display)] font-semibold text-zinc-900">
+                <span className="font-display font-semibold text-white">
                   mAI-school
                 </span>
               </div>
-              <p className="mt-4 max-w-xs text-sm leading-relaxed text-zinc-500">
+              <p className="mt-4 max-w-xs text-sm leading-relaxed text-white/65">
                 School management for modern institutes—calm operations, connected campuses, your
                 brand on the door.
               </p>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Product</p>
-              <ul className="mt-4 space-y-2.5 text-sm text-zinc-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Product</p>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
                 <li>
-                  <a href="#about" className="hover:text-zinc-900">
+                  <a href="#about" className="hover:text-white">
                     About
                   </a>
                 </li>
                 <li>
-                  <a href="#features" className="hover:text-zinc-900">
+                  <a href="#features" className="hover:text-white">
                     Features
                   </a>
                 </li>
                 <li>
-                  <a href="#how-it-works" className="hover:text-zinc-900">
+                  <a href="#how-it-works" className="hover:text-white">
                     How it works
                   </a>
                 </li>
                 <li>
-                  <a href="#pricing" className="hover:text-zinc-900">
+                  <a href="#pricing" className="hover:text-white">
                     Pricing
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Get started</p>
-              <ul className="mt-4 space-y-2.5 text-sm text-zinc-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Get started</p>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
                 <li>
-                  <Link href="/onboarding" className="hover:text-zinc-900">
+                  <Link href="/onboarding" className="hover:text-white">
                     Start online
                   </Link>
                 </li>
                 <li>
                   <a
                     href="mailto:?subject=mAI-school%20%E2%80%94%20Talk%20to%20sales"
-                    className="hover:text-zinc-900"
+                    className="hover:text-white"
                   >
                     Contact sales
                   </a>
                 </li>
                 <li>
-                  <Link href="/login" className="hover:text-zinc-900" title="Platform admins only">
+                  <Link href="/login" className="hover:text-white" title="Platform admins only">
                     Platform sign in
                   </Link>
                 </li>
                 <li>
-                  <a href="#faq" className="hover:text-zinc-900">
+                  <a href="#faq" className="hover:text-white">
                     FAQ
                   </a>
                 </li>
               </ul>
             </div>
             <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-zinc-400">Contact</p>
-              <ul className="mt-4 space-y-2.5 text-sm text-zinc-600">
+              <p className="text-xs font-semibold uppercase tracking-wider text-white/60">Contact</p>
+              <ul className="mt-4 space-y-2.5 text-sm text-white/75">
                 <li>
                   <a
                     href="mailto:?subject=mAI-school%20%E2%80%94%20Hello"
-                    className="inline-flex items-center gap-2 hover:text-zinc-900"
+                    className="inline-flex items-center gap-2 hover:text-white"
                   >
-                    <Mail className="h-4 w-4 text-primary-600" />
+                    <Mail className="h-4 w-4 text-mint" />
                     Email the team
                   </a>
                 </li>
-                <li className="text-zinc-500">
+                <li className="text-white/65">
                   For campus access, use the subdomain URL your institute shared with you.
                 </li>
               </ul>
             </div>
           </div>
-          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-zinc-100 pt-8 sm:flex-row">
-            <p className="text-sm text-zinc-500">
+          <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-white/10 pt-8 sm:flex-row">
+            <p className="text-sm text-white/65">
               © {new Date().getFullYear()} mAI-school. All rights reserved.
             </p>
-            <p className="text-sm text-zinc-400">Less admin drag. More time for learning.</p>
+            <p className="text-sm text-white/60">Less admin drag. More time for learning.</p>
           </div>
         </div>
       </footer>

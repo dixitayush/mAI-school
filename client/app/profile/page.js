@@ -253,7 +253,7 @@ function ProfileContent() {
         <DashboardLayout userRole={dashboardRole}>
             <div className="relative -mx-4 -mt-6 sm:-mx-6 lg:-mx-8">
                 {/* Gradient Header */}
-                <div className="relative h-56 overflow-hidden bg-gradient-to-r from-primary-600 via-primary-500 to-teal-400 sm:h-64">
+                <div className="relative h-56 overflow-hidden bg-gradient-to-r from-primary-600 via-primary-500 to-primary-800 sm:h-64">
                     <div className="absolute inset-0 bg-black/10"></div>
                     <div className="absolute -bottom-10 -right-10 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
                     <div className="absolute top-10 left-10 w-32 h-32 bg-white/10 rounded-full blur-2xl"></div>
@@ -334,7 +334,7 @@ function ProfileContent() {
                                     ) : (
                                         <button
                                             onClick={() => setIsEditing(true)}
-                                            className="px-6 py-2.5 rounded-xl font-medium text-white bg-zinc-900 hover:bg-zinc-800 shadow-lg transition-all hover:-translate-y-0.5 flex items-center gap-2"
+                                            className="px-6 py-2.5 rounded-xl font-medium text-white bg-primary-600 hover:bg-primary-700 shadow-lg transition-all hover:-translate-y-0.5 flex items-center gap-2"
                                         >
                                             <Briefcase className="w-4 h-4" /> Edit Profile
                                         </button>

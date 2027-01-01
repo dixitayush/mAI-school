@@ -386,7 +386,7 @@ function TeacherDashboardContent() {
                                 onClick={() => router.push(to('/teacher/attendance'))}
                             >
                                 <div className="flex items-center space-x-3">
-                                    <div className="w-10 h-10 bg-gradient-to-br from-primary-400 to-indigo-500 rounded-lg flex items-center justify-center text-white font-bold">
+                                    <div className="w-10 h-10 bg-gradient-to-br from-primary-400 to-primary-800 rounded-lg flex items-center justify-center text-white font-bold">
                                         {cls.name.charAt(0)}
                                     </div>
                                     <div>
@@ -480,7 +480,7 @@ function TeacherDashboardContent() {
                         }
                     }}
                     onClick={() => router.push(to('/teacher/exams'))}
-                    className="min-h-[44px] cursor-pointer rounded-xl bg-gradient-to-r from-purple-500 to-purple-600 p-5 text-white transition-shadow hover:shadow-lg sm:p-6"
+                    className="min-h-[44px] cursor-pointer rounded-xl bg-gradient-to-r from-purple-600 to-purple-700 p-5 text-white transition-shadow hover:shadow-lg sm:p-6"
                 >
                     <FileText className="w-8 h-8 mb-3" />
                     <h3 className="font-bold text-lg mb-1">Exams</h3>
@@ -496,7 +496,7 @@ function TeacherDashboardContent() {
                         }
                     }}
                     onClick={() => router.push(to('/profile'))}
-                    className="min-h-[44px] cursor-pointer rounded-xl bg-gradient-to-r from-orange-500 to-orange-600 p-5 text-white transition-shadow hover:shadow-lg sm:col-span-2 sm:p-6 lg:col-span-1"
+                    className="min-h-[44px] cursor-pointer rounded-xl bg-gradient-to-r from-orange-700 to-orange-800 p-5 text-white transition-shadow hover:shadow-lg sm:col-span-2 sm:p-6 lg:col-span-1"
                 >
                     <BarChart3 className="w-8 h-8 mb-3" />
                     <h3 className="font-bold text-lg mb-1">My Profile</h3>

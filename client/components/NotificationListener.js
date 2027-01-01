@@ -52,7 +52,7 @@ export default function NotificationListener({ userRole }) {
                     <div
                         className={`${
                             t.visible ? 'animate-enter' : 'animate-leave'
-                        } max-w-md w-full bg-white shadow-lg rounded-xl pointer-events-auto flex ring-1 ${isUrgent ? 'ring-red-500/20 shadow-red-500/10' : 'ring-black ring-opacity-5'}`}
+                        } max-w-md w-full bg-zinc-100 shadow-xl rounded-xl pointer-events-auto flex ring-1 ${isUrgent ? 'ring-red-500/50' : 'ring-zinc-300'}`}
                     >
                         <div className="flex-1 w-0 p-4">
                             <div className="flex items-start">

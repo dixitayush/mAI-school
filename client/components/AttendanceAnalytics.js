@@ -124,15 +124,15 @@ export default function AttendanceAnalytics({ studentId }) {
               <AreaChart data={monthly}>
                 <defs>
                   <linearGradient id="att" x1="0" y1="0" x2="0" y2="1">
-                    <stop offset="5%" stopColor="#4f46e5" stopOpacity={0.3} />
-                    <stop offset="95%" stopColor="#4f46e5" stopOpacity={0} />
+                    <stop offset="5%" stopColor="#6fcf8b" stopOpacity={0.3} />
+                    <stop offset="95%" stopColor="#6fcf8b" stopOpacity={0} />
                   </linearGradient>
                 </defs>
                 <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#F3F4F6" />
                 <XAxis dataKey="month" stroke="#9CA3AF" tickLine={false} axisLine={false} style={{ fontSize: 12 }} />
                 <YAxis domain={[0, 100]} stroke="#9CA3AF" tickLine={false} axisLine={false} style={{ fontSize: 12 }} />
                 <Tooltip />
-                <Area type="monotone" dataKey="percentage" stroke="#4f46e5" fill="url(#att)" strokeWidth={2} />
+                <Area type="monotone" dataKey="percentage" stroke="#6fcf8b" fill="url(#att)" strokeWidth={2} />
               </AreaChart>
             </ResponsiveContainer>
           </div>

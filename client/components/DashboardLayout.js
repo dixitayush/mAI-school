@@ -90,20 +90,11 @@ export default function DashboardLayout({ children, userRole = "admin" }) {
   }, [mobileNavOpen]);
 
   return (
-    <div className="relative flex min-h-dvh bg-zinc-50 font-sans text-zinc-900 antialiased">
-      <div
-        className="pointer-events-none fixed inset-0 -z-10"
-        aria-hidden
-        style={{
-          background:
-            "radial-gradient(900px 420px at 80% -10%, rgba(136, 179, 138, 0.12), transparent 50%), radial-gradient(700px 380px at 0% 0%, rgba(99, 102, 241, 0.05), transparent 45%)",
-        }}
-      />
-
+    <div className="relative flex min-h-dvh bg-ink print:bg-white font-sans text-zinc-900 antialiased">
       {mobileNavOpen && (
         <button
           type="button"
-          className="fixed inset-0 z-30 bg-zinc-900/40 backdrop-blur-sm lg:hidden"
+          className="fixed inset-0 z-30 bg-black/60 backdrop-blur-sm lg:hidden"
           aria-label="Close menu"
           onClick={() => setMobileNavOpen(false)}
         />

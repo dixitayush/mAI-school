@@ -32,7 +32,7 @@ function ExamsVisual() {
           whileInView={{ height: `${height}%` }}
           viewport={{ once: true }}
           transition={{ duration: 0.7, delay: 0.1 + i * 0.07, ease: [0.22, 1, 0.36, 1] }}
-          className={`flex-1 rounded-t-lg ${i === 5 ? "bg-[#a7efb8]" : "bg-[#3f7d54]"}`}
+          className={`flex-1 rounded-t-lg ${i === 5 ? "bg-mint" : "bg-[#3f7d54]"}`}
         />
       ))}
     </div>
@@ -71,9 +71,9 @@ function FeesVisual() {
 function SignInVisual() {
   return (
     <div className="flex items-center gap-2.5 rounded-full border border-white/15 bg-black/30 px-4 py-3 text-sm text-white/80">
-      <Lock className="h-4 w-4 shrink-0 text-[#a7efb8]" aria-hidden />
+      <Lock className="h-4 w-4 shrink-0 text-mint" aria-hidden />
       <span className="truncate">
-        <span className="font-semibold text-[#a7efb8]">your-school</span> / login
+        <span className="font-semibold text-mint">your-school</span> / login
       </span>
     </div>
   );
@@ -91,7 +91,7 @@ function AiVisual() {
           transition={{ duration: 0.45, delay: 0.2 + i * 0.18 }}
           className="flex items-center gap-3 rounded-2xl bg-white/[0.07] px-4 py-3 text-sm text-white/90"
         >
-          <Check className="h-4 w-4 shrink-0 text-[#a7efb8]" aria-hidden />
+          <Check className="h-4 w-4 shrink-0 text-mint" aria-hidden />
           {line}
         </motion.div>
       ))}
@@ -133,8 +133,8 @@ export default function FeatureBento({ features }) {
             transition={{ duration: 0.5, delay: (slot % 2) * 0.08, ease: [0.22, 1, 0.36, 1] }}
             className={`landing-spotlight relative flex flex-col overflow-hidden rounded-3xl bg-[#0f1e15] p-6 sm:p-8 ${span}`}
           >
-            <f.icon className="relative h-6 w-6 text-[#a7efb8]" aria-hidden />
-            <h3 className="relative mt-4 font-[family-name:var(--font-landing-display)] text-xl font-semibold text-white">
+            <f.icon className="relative h-6 w-6 text-mint" aria-hidden />
+            <h3 className="relative mt-4 font-display text-xl font-semibold text-white">
               {f.title}
             </h3>
             <p className="relative mt-2 max-w-prose text-base leading-relaxed text-white/70">{f.description}</p>

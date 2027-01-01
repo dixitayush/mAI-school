@@ -166,11 +166,11 @@ export default function RecentAttendanceCard({ studentId }) {
                     background: transparent;
                 }
                 .custom-scrollbar::-webkit-scrollbar-thumb {
-                    background-color: #e5e7eb;
+                    background-color: var(--border-light);
                     border-radius: 10px;
                 }
                 .custom-scrollbar:hover::-webkit-scrollbar-thumb {
-                    background-color: #d1d5db;
+                    background-color: var(--border-medium);
                 }
             `}</style>
         </motion.div>

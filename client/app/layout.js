@@ -16,12 +16,12 @@ export const viewport = {
   initialScale: 1,
   maximumScale: 5,
   viewportFit: "cover",
-  themeColor: "#f4f4f5",
+  themeColor: "#07100b",
 };
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html lang="en" className="dark">
       <body
         className={`${inter.className} min-h-dvh antialiased`}
       >
@@ -35,6 +35,9 @@ export default function RootLayout({ children }) {
             className: "max-w-[min(100vw-1.5rem,24rem)] text-sm",
             style: {
               marginBottom: "env(safe-area-inset-bottom)",
+              background: "var(--bg-tertiary)",
+              color: "var(--text-primary)",
+              border: "1px solid var(--border-medium)",
             },
           }}
         />

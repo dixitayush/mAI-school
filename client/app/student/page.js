@@ -262,7 +262,7 @@ export default function StudentDashboard() {
             {/* Welcome Banner */}
             <motion.div
                 variants={itemVariants}
-                className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary-600 to-indigo-600 p-5 text-white shadow-xl sm:p-8"
+                className="relative overflow-hidden rounded-2xl bg-gradient-to-r from-primary-600 to-primary-800 p-5 text-white shadow-xl sm:p-8"
             >
                 <div className="absolute top-0 right-0 w-64 h-64 bg-white opacity-5 rounded-full -mr-32 -mt-32"></div>
                 <div className="absolute bottom-0 left-0 w-48 h-48 bg-white opacity-5 rounded-full -ml-24 -mb-24"></div>

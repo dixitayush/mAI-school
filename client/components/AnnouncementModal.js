@@ -65,7 +65,7 @@ export default function AnnouncementModal({ isOpen, onClose, onSubmit, editData 
                         className="relative bg-white rounded-2xl shadow-2xl w-full max-w-lg mx-4 overflow-hidden"
                     >
                         {/* Header */}
-                        <div className="bg-gradient-to-r from-primary-500 to-indigo-600 px-6 py-5">
+                        <div className="bg-gradient-to-r from-primary-500 to-primary-800 px-6 py-5">
                             <div className="flex items-center justify-between">
                                 <div className="flex items-center space-x-3">
                                     <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
@@ -75,7 +75,7 @@ export default function AnnouncementModal({ isOpen, onClose, onSubmit, editData 
                                         <h2 className="text-lg font-bold text-white">
                                             {editData ? 'Edit Announcement' : 'New Announcement'}
                                         </h2>
-                                        <p className="text-white/70 text-sm">
+                                        <p className="text-white/90 text-sm">
                                             {editData ? 'Update announcement details' : 'Broadcast to your school'}
                                         </p>
                                     </div>
@@ -169,7 +169,7 @@ export default function AnnouncementModal({ isOpen, onClose, onSubmit, editData 
                                 </button>
                                 <button
                                     type="submit"
-                                    className="px-5 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-primary-600 to-indigo-600 rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all"
+                                    className="px-5 py-2.5 text-sm font-medium text-white bg-gradient-to-r from-primary-600 to-primary-800 rounded-xl hover:shadow-lg hover:shadow-primary-500/30 transition-all"
                                 >
                                     {editData ? 'Save Changes' : 'Publish Announcement'}
                                 </button>

@@ -510,7 +510,7 @@ function AttendanceContent() {
                                                 className="flex flex-col gap-3 p-4 bg-zinc-50 rounded-lg border border-zinc-100 hover:border-primary-100 hover:shadow-sm transition-all sm:flex-row sm:items-center sm:justify-between"
                                             >
                                                 <div className="flex items-center space-x-4 flex-1 min-w-0">
-                                                    <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-primary-400 to-indigo-500 flex items-center justify-center text-white font-bold shadow-sm">
+                                                    <div className="w-12 h-12 shrink-0 rounded-full bg-gradient-to-br from-primary-400 to-primary-800 flex items-center justify-center text-white font-bold shadow-sm">
                                                         {student.userByUserId.fullName.charAt(0)}
                                                     </div>
                                                     <div className="flex-1 min-w-0">
